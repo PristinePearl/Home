@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style id="ab">html{display:none}</style>
+<script>(function(){var a=document.getElementById("ab"),s=function(){a&&a.parentNode&&a.parentNode.removeChild(a)};if(self===top){s();return}try{top.location=self.location}catch(e){s()}})()</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https:; img-src https: data:; font-src https: data:; connect-src https:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no">
 <title>Pristine Automation Support</title>
-<link rel="icon" href="https://pristinepearl.github.io/Home/alt-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0f17;--p:#111826;--c2:#161f30;--line:#212c42;--ink:#e9edf6;--mute:#7f8ba6;--e:#b6f24a;--acc:#b6f24a;--v:#62c9ff;--u:#ffb648;--r:16px;--f:'Sora',system-ui,sans-serif;--m:'DM Mono',monospace}
 *{box-sizing:border-box;margin:0}
@@ -381,10 +384,49 @@ background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),color-mix
 .ct-halo{fill:none;stroke:var(--cs);stroke-width:1.5;transform-origin:210px 210px;animation:ctpl 2s ease-out infinite}
 @media (max-width:860px){.ct-bd{grid-template-columns:1fr;overflow:auto}.ct-r{border-left:0;border-top:1px solid var(--line);overflow:visible}.ct-l svg{max-width:400px}.ct-sum{grid-template-columns:repeat(2,1fr)}}
 body.loading{overflow:hidden}
+/* ===== Login ===== */
+#lg{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;overflow:auto}
+#lg[hidden]{display:none}
+html[data-theme=light] #lg{background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px)}
+#lg::before{content:"";position:absolute;width:min(80vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 16%,transparent),transparent 65%);animation:sglow 3s ease-in-out infinite alternate;pointer-events:none}
+#lgf{position:relative;width:min(400px,100%);padding:30px 26px 22px;border-radius:22px;background:var(--p);border:1px solid var(--line);box-shadow:0 30px 80px -30px #000;display:grid;gap:14px;animation:dpop .5s cubic-bezier(.34,1.56,.64,1)}
+#lgf.shake{animation:pwshake .45s}
+.lg-mark{width:64px;height:64px;margin:0 auto;border-radius:18px;display:grid;place-items:center;font:800 22px var(--f);color:var(--acc);background:var(--c2);border:1px solid var(--line);box-shadow:0 0 30px -8px var(--acc)}
+#lgf h1{font:800 20px/1.1 var(--f);text-align:center;letter-spacing:.02em}
+#lgf h1 span{color:#3b82f6}
+#lgf small{display:block;text-align:center;margin-top:-6px;font:400 10px var(--m);letter-spacing:.2em;color:var(--mute)}
+#lgf label{display:block;font:500 10px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#lgf input{display:block;width:100%;height:46px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--c2);padding:0 14px;font-size:15px;letter-spacing:normal;text-transform:none}
+#lgf input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.lgp{position:relative}.lgp input{padding-right:64px}
+.lgp button{position:absolute;right:6px;top:12px;height:34px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer;font:500 11px var(--m)}
+.lgp button:hover{color:var(--acc)}
+.lgerr{min-height:18px;color:#f87171;font:500 12px var(--m);text-align:center}
+.lgerr.ok{color:var(--e)}
+.lgcaps{color:var(--u);font:500 11px var(--m);text-align:center;margin-top:-6px}
+.lgn{text-align:center;font:400 10px/1.6 var(--m);color:var(--mute);letter-spacing:.06em}
+#lgb:disabled{opacity:.6;cursor:wait}
+body.locked .bar,body.locked main{visibility:hidden}
+#lgo{margin-left:2px}
+.opt{width:100%;cursor:pointer;font-size:14px;background:var(--c2)}
+
 </style>
 </head>
-<body class="loading skel">
+<body class="loading skel locked">
 <canvas id="bgfx" aria-hidden="true"></canvas>
+<div id="lg" role="dialog" aria-modal="true" aria-label="Sign in">
+  <form id="lgf" autocomplete="on" novalidate>
+    <div class="lg-mark">PP</div>
+    <div><h1>PRISTINE <span>AUTOMATION SUPPORT</span></h1></div>
+    <small>SECURE SIGN-IN</small>
+    <label>Username<input id="lgu" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" required></label>
+    <label>Password<div class="lgp"><input id="lgp" name="password" type="password" autocomplete="current-password" maxlength="128" required><button type="button" id="lgs" tabindex="-1">SHOW</button></div></label>
+    <div class="lgcaps" id="lgc" hidden>Caps Lock is on</div>
+    <div class="lgerr" id="lge" role="alert" aria-live="assertive"></div>
+    <button class="pwgo" id="lgb" type="submit">Sign in</button>
+    <p class="lgn">Authorised personnel only.<br>All sign-ins and tool launches are logged.</p>
+  </form>
+</div>
 <div id="splash" role="status" aria-live="polite" aria-label="Loading portal">
   <div class="sp">
     <div class="sp-logo">
@@ -392,7 +434,7 @@ body.loading{overflow:hidden}
       <div class="sp-orb" style="--R:70px;--d:7s"><i class="it a" style="--k:#b6f24a"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-45 16 16)"><rect x="2" y="9" width="28" height="14" rx="7" fill="#b6f24a" fill-opacity=".16" stroke="#b6f24a" stroke-width="1.6"/><path d="M16 9h7a7 7 0 010 14h-7z" fill="#b6f24a"/><path d="M6.5 13h5" stroke="#b6f24a" stroke-width="1.5" stroke-linecap="round" opacity=".7"/></g></svg></i><i class="it b" style="--k:#62c9ff"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#62c9ff" fill-opacity=".18" stroke="#62c9ff" stroke-width="1.6"/><path d="M16 3.5a12.5 12.5 0 0112.5 12.5h-25A12.5 12.5 0 0116 3.5z" fill="#62c9ff" fill-opacity=".45"/><path d="M4 16h24" stroke="#62c9ff" stroke-width="1.6"/><path d="M9 9.5a9 9 0 013-2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7" fill="none"/></svg></i></div>
       <div class="sp-orb rev" style="--R:93px;--d:11s"><i class="it a" style="--k:#f472b6"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(45 16 16)"><path d="M16 2.5v5.5" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round"/><rect x="11" y="8" width="10" height="14" rx="2" fill="#f472b6" fill-opacity=".16" stroke="#f472b6" stroke-width="1.6"/><rect x="12" y="14" width="8" height="7.4" rx="1" fill="#f472b6" fill-opacity=".75"/><path d="M13 11h3M13 13h2" stroke="#f472b6" stroke-width="1.2" stroke-linecap="round"/><rect x="8" y="22" width="16" height="2" rx="1" fill="#f472b6"/><path d="M16 24v4" stroke="#f472b6" stroke-width="1.8"/><rect x="11" y="28" width="10" height="2.4" rx="1.2" fill="#f472b6"/></g></svg></i><i class="it b" style="--k:#ffb648"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="8" width="11" height="17" rx="3" fill="#ffb648" fill-opacity=".16" stroke="#ffb648" stroke-width="1.6"/><rect x="11" y="2.5" width="7" height="10" rx="1.6" fill="#ffb648"/><rect x="17" y="20" width="9" height="6" rx="2" fill="#ffb648" fill-opacity=".55" stroke="#ffb648" stroke-width="1.6"/><circle cx="29" cy="21.5" r="1" fill="#ffb648"/><circle cx="30" cy="24" r="1.1" fill="#ffb648" opacity=".7"/><circle cx="29" cy="26.5" r="1" fill="#ffb648" opacity=".5"/><path d="M12 18h5" stroke="#ffb648" stroke-width="1.4" stroke-linecap="round"/></svg></i></div>
       <div class="sp-orb" style="--R:116px;--d:16s"><i class="it a" style="--k:#2dd4bf"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.5 10V7a3.5 3.5 0 017 0v3z" fill="#2dd4bf"/><rect x="12" y="10" width="8" height="4" rx="1" fill="#2dd4bf" fill-opacity=".4" stroke="#2dd4bf" stroke-width="1.4"/><rect x="9" y="14" width="14" height="15" rx="3.5" fill="#2dd4bf" fill-opacity=".16" stroke="#2dd4bf" stroke-width="1.6"/><path d="M10 21h12v4.5a2.5 2.5 0 01-2.5 2.5h-7A2.5 2.5 0 0110 25.5z" fill="#2dd4bf" fill-opacity=".7"/><path d="M16 1.8c1.4 2 2 3 0 3.6-2-.6-1.4-1.6 0-3.6z" fill="#2dd4bf"/></svg></i><i class="it b" style="--k:#a78bfa"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8.5" y="3.5" width="15" height="6.5" rx="1.8" fill="#a78bfa"/><rect x="7.5" y="10" width="17" height="19" rx="3.2" fill="#a78bfa" fill-opacity=".16" stroke="#a78bfa" stroke-width="1.6"/><rect x="10" y="14.5" width="12" height="10" rx="1.6" fill="#a78bfa" fill-opacity=".4"/><path d="M16 16.5v6M13 19.5h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></i></div>
-      <img src="https://pristinepearl.github.io/Home/alt-logo.png" alt="" onerror="this.style.display='none'">
+      <img alt="">
     </div>
     <div><h1>PRISTINE <span>AUTOMATION SUPPORT</span></h1><small>ONE STOP PORTAL TO ACCESS ALL TOOLS &amp; REPORTS</small></div>
     <div class="sp-dna" aria-hidden="true"><span style="--i:0"><i></i></span><span style="--i:1"><i></i></span><span style="--i:2"><i></i></span><span style="--i:3"><i></i></span><span style="--i:4"><i></i></span><span style="--i:5"><i></i></span><span style="--i:6"><i></i></span><span style="--i:7"><i></i></span><span style="--i:8"><i></i></span><span style="--i:9"><i></i></span><span style="--i:10"><i></i></span><span style="--i:11"><i></i></span><span style="--i:12"><i></i></span><span style="--i:13"><i></i></span><span style="--i:14"><i></i></span><span style="--i:15"><i></i></span></div>
@@ -402,7 +444,7 @@ body.loading{overflow:hidden}
 </div>
 <div class="bar">
   <div class="in">
-    <div class="brand"><img src="https://pristinepearl.github.io/Home/alt-logo.png" alt="" onerror="this.style.display='none'"><div><b>PRISTINE <span>AUTOMATION SUPPORT</span></b><small>ONE STOP PORTAL TO ACCESS ALL TOOLS &amp; REPORTS</small></div></div>
+    <div class="brand"><img alt=""><div><b>PRISTINE <span>AUTOMATION SUPPORT</span></b><small>ONE STOP PORTAL TO ACCESS ALL TOOLS &amp; REPORTS</small></div></div>
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" name="portal-tool-filter" placeholder="Search tool or person…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" readonly data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" aria-label="Search tools or people"><kbd>⌘K</kbd>
@@ -431,12 +473,6 @@ body.loading{overflow:hidden}
 <div class="kb"><kbd>/</kbd> or <kbd>⌘K</kbd> search · <kbd>,</kbd> settings · <kbd>Esc</kbd> clear search · click a name to find everything they use</div>
 <button class="close" id="sc">Done</button></dialog>
 <dialog id="pdlg"><div class="pv"><svg viewBox="0 0 220 150" aria-hidden="true"><rect x="8" y="8" width="204" height="134" rx="14"/><path d="M8 32h204"/><circle cx="22" cy="20" r="2.5"/><circle cx="32" cy="20" r="2.5"/><circle cx="42" cy="20" r="2.5"/><path class="scan ac" d="M14 36h192" stroke-dasharray="3 4" opacity=".6"/><path class="sk" d="M28 52h56M28 63h34"/><g class="ac"><path class="pb" d="M40 122V96" stroke-width="10"/><path class="pb" style="animation-delay:.25s" d="M62 122V80" stroke-width="10"/><path class="pb" style="animation-delay:.5s" d="M84 122V90" stroke-width="10"/><path class="ln" d="M112 118c14-4 18-20 32-22s20 10 34 3 10-15 14-20"/></g><g class="spin"><circle cx="190" cy="52" r="9" stroke-dasharray="3 3.2"/><circle cx="190" cy="52" r="3.5"/></g></svg></div><h2 id="pt"></h2><p id="ps"></p><div class="bs"><i></i>This module is currently being built</div><button class="close" id="pc">Dismiss</button></dialog>
-<dialog id="pwdlg">
-  <h2>Restricted</h2><p>Enter the password to run the server &amp; connectivity test.</p>
-  <div class="pw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="pwin" type="password" name="diagnostics-gate" placeholder="Password" autocomplete="new-password" data-lpignore="true" data-1p-ignore data-bwignore aria-label="Password"></div>
-  <div class="pwerr" id="pwerr" hidden>Incorrect password. Try again.</div>
-  <button class="pwgo" id="pwgo">Unlock</button><button class="close" id="pwx">Cancel</button>
-</dialog>
 <dialog id="ctest">
   <div class="ct-hd"><div><h2>Server &amp; Connectivity Test</h2><p id="ctsub">Preparing…</p></div><button class="gear" id="ctx" aria-label="Close">✕</button></div>
   <div class="ct-bd">
@@ -457,35 +493,12 @@ body.loading{overflow:hidden}
 <dialog id="dlg"><h2 id="dt"></h2><p>Choose a location to continue.</p><div id="do"></div><button class="close" id="dc">Cancel</button></dialog>
 
 <script>
-const B="https://pristinepearl.github.io/";
 const D={fin:["Finance","#b6f24a"],pur:["Purchase","#ffb648"],ta:["TA","#2dd4bf"],sam:["Samples & Distribution","#a78bfa"],dep:["Depot","#62c9ff"],gen:["General","#8b9cff"],hr:["HR","#f472b6"],prn:["Prints","#fb7185"],emr:["Emerald","#34d399"],pdk:["Pearl Desk","#f59e0b"]};
-const T=[
-{id:"cheque",n:"Cheque",d:"fin",t:"Entry & reports",pick:[["Main",B+"chq"],["Palepu",B+"chq-palepu"],["Pristine BLR",B+"chq-blr"]],e:["Surya","Aaqil","Yasin"],v:["Siva","Amjath","Ansar"]},
-{id:"acc",n:"Acc Task",d:"fin",t:"Accounts task management",u:B+"ACC-Task",x:["Accounts Department"]},
-{id:"sales",n:"Sales History",d:"fin",t:"Sales data of the previous FY",u:B+"sku/sales",v:["Safal"]},
-{id:"rms",n:"RMS",d:"fin",t:"Reimbursement management system",u:B+"RMS/",e:["Aaqil","Geetha","Sandhiya","Mohanapriya"]},
-{id:"sku",n:"Pearl SKU",d:"pur",t:"AI-powered stock planning",u:B+"sku",e:["Mohanapriya"],v:["Safal"]},
-{id:"desk",n:"TA Desk",d:"ta",low:1,t:"Travel allowance reports & analysis",u:B+"TravelDesk/",e:["TA Dept"]},
-{id:"pdesk",n:"Pearl Desk",d:"pdk",t:"Performance Manager",pick:[["Finance",B+"PearlDesk-ACC"],["HR",B+"PearlDesk-HR"]]},
-{id:"km",n:"KM Verifier",d:"ta",t:"Distance & category verification",u:B+"TA-KM/",x:["TA Dept"]},
-{id:"vgen",n:"Voucher Generator",d:"ta",t:"JV & PV generator for Travel expense",u:B+"Vouchers/",x:["TA Dept"]},
-{id:"pdftool",n:"PDF Tool",d:"ta",t:"PDF utilities",u:B+"PDFtool",x:["TA Dept"]},
-{id:"samples",n:"Samples",d:"sam",t:"Requests & distribution",u:B+"samples",e:["Akila"]},
-{id:"stat",n:"Stationery",d:"sam",t:"Inventory & issuance",u:B+"Stationery",e:["Akila"]},
-{id:"carton",n:"Cartons",d:"sam",t:"Carton inventory flow",u:B+"Cartons",e:["Akila"]},
-{id:"sret",n:"Sales Return",d:"dep",t:"Entry & reports",pick:[["Main",B+"sreturn"],["Palepu",B+"sreturn-palepu"]],e:["Soundarya","Abirami"],v:["Priya"]},
-{id:"depot",n:"Depot-Ops",d:"dep",t:"Depot operations system",u:B+"DepotOS/",e:["Depot Dept"],v:["Accounts Dept"]},
-{id:"dtrack",n:"Dis-Track",d:"dep",t:"Dispatch Tracker",u:B+"DisTrack/",e:["Akila","Depot Dept"]},
-{id:"man",n:"Manpower",d:"gen",t:"Sales & head office",u:B+"ManPower/",x:["Common"]},
-{id:"docs",n:"Documents",d:"gen",t:"Repository of documents",u:B+"docs",e:["Yasin","Surya"]},
-{id:"hr",n:"HR Docs",d:"hr",t:"Repository of HR documents",u:B+"HR-Docs/"},
-{id:"ostrack",n:"OS Tracker",d:"emr",t:"Emerald OS tracking",u:B+"Emerald-OS/",x:["Vijayalakshmi"]},
-{id:"prints",n:"Prints – Inv",d:"prn",t:"Inventory & assets management",u:B+"Prints-Inv/",e:["Poornima"],v:["Bindu"]}
-];
+let T=[];
 const W=[{id:"mis",n:"Acc MIS",t:"Accounts department MIS"}];
 const $=s=>document.querySelector(s);
 const st={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let enter=true,jp=null;
+let enter=true,jp=null,authed=false,USER=null,TOK=null,DJ=[];
 let favs=st.get("fav3",[]),recent=st.get("rec3",[]),dept="all",q="";
 const by=id=>T.find(t=>t.id===id);
 const star='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
@@ -513,15 +526,15 @@ function card(t){
   const s=document.createElement("span");s.className="star";s.setAttribute("role","button");s.tabIndex=0;s.setAttribute("aria-label","Pin "+t.n);s.setAttribute("aria-pressed",favs.includes(t.id));s.innerHTML=star;if(jp===t.id)s.classList.add("boing");
   const tog=e=>{e.preventDefault();e.stopPropagation();const on=!favs.includes(t.id);favs=on?[...favs,t.id]:favs.filter(x=>x!==t.id);st.set("fav3",favs);if(on){const r=s.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,"#ffb648",12,true);jp=t.id}render();jp=null};
   s.onclick=tog;s.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")tog(e)};el.appendChild(s);
-  el.addEventListener("click",e=>{visit(t.id);const p=pos(e);ripple(el,p);burst(p.x,p.y,D[t.d][1],14);el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");if(t.pick)openPick(t);else{toast(t);window.open(t.u,"_blank","noopener")}});
-  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();visit(t.id);if(t.pick)openPick(t);else{toast(t);window.open(t.u,"_blank","noopener")}}});
+  el.addEventListener("click",e=>{visit(t.id);const p=pos(e);ripple(el,p);burst(p.x,p.y,D[t.d][1],14);el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");if(t.pick)openPick(t);else{toast(t);go(t.id)}});
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();visit(t.id);if(t.pick)openPick(t);else{toast(t);go(t.id)}}});
   return el;
 }
 function openProcess(w){$("#pt").textContent=w.n;$("#ps").textContent=w.t;$("#pdlg").showModal()}
 function visit(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,6);st.set("rec3",recent);renderRecent()}
-function openPick(t){$("#dt").textContent=t.n;$("#do").innerHTML=t.pick.map(([l,u])=>`<a class="opt" href="${u}" target="_blank" rel="noopener">${l}<span>↗</span></a>`).join("");$("#dlg").showModal()}
+function openPick(t){$("#dt").textContent=t.n;$("#do").innerHTML=t.pick.map((l,i)=>`<button type="button" class="opt" data-i="${i}">${esc(l)}<span>↗</span></button>`).join("");$("#do").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{$("#dlg").close();go(t.id,+b.dataset.i)});$("#dlg").showModal()}
 function chipEl(t,fav){const a=document.createElement("div");a.style.setProperty("--c",D[t.d][1]);a.tabIndex=0;a.setAttribute("role","button");
-  if(t.pick)a.onclick=e=>{fx(e,t);visit(t.id);openPick(t)};else{a.onclick=e=>{fx(e,t);visit(t.id);window.open(t.u,"_blank","noopener")}}
+  if(t.pick)a.onclick=e=>{fx(e,t);visit(t.id);openPick(t)};else{a.onclick=e=>{fx(e,t);visit(t.id);go(t.id)}}
   a.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();a.onclick(e)}};
   if(fav)a.className="fv";a.innerHTML=(fav?"<b>★</b>":"")+t.n;return a}
 function renderRecent(){const r=recent.map(by).filter(Boolean);$("#recSec").hidden=!r.length;const el=$("#rec");el.innerHTML="";r.forEach(t=>el.appendChild(chipEl(t,false)))}
@@ -551,21 +564,21 @@ function _render(){
       b.innerHTML=`<div class="bh"><h2>${D[k][0]} ${k==="gen"||k==="prn"||k==="emr"||k==="pdk"?"":"Dept"}</h2></div><div class="list"></div>`;
       const l=b.querySelector(".list");list.forEach(t=>l.appendChild(card(t)));col.appendChild(b)});
     if(col.children.length)bd.appendChild(col)});
-  $("#empty").hidden=!!shown;
+  $("#empty").hidden=!!shown||!authed;
   const f=favs.map(by).filter(Boolean);$("#favSec").hidden=!f.length||!!s;
   const fg=$("#fav");fg.innerHTML="";f.forEach(t=>fg.appendChild(chipEl(t,true)));
   const wp=$("#wip"),showMis=dept==="all"&&!s;
   wp.innerHTML=showMis?W.map(w=>`<div class="card wip" style="--c:#8590ab"><div class="top"><span class="ico">${ico(w.id)}</span><div><h3>${w.n}</h3><p>${w.t}</p></div></div><span class="pill">On process</span></div>`).join(""):"";
   wp.querySelectorAll(".wip").forEach((el,i)=>{el.tabIndex=0;el.setAttribute("role","button");const go=e=>{if(e&&e.type==="click"){const p=pos(e);ripple(el,p);burst(p.x,p.y,"#ffb648",10)}openProcess(W[i])};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter")go()}});
   const low=T.filter(t=>t.low&&(dept==="all"||dept===t.d)&&match(t,s));low.forEach(t=>wp.appendChild(card(t)));
-  $("#wipSec").hidden=!(showMis||low.length);
+  $("#wipSec").hidden=!authed||!(showMis||low.length);
   if(enter){if(!calm())document.querySelectorAll("#boards .bh,#boards .card,#fav div,#rec div,#wip .card").forEach((el,i)=>{el.classList.add("cin");el.style.setProperty("--d",Math.min(i*40,700)+"ms")});enter=false}
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===dept));
 }
 function buildChips(){$("#chips").innerHTML="";
   [["all","All",T.length,"var(--ink)"],...Object.entries(D).map(([k,v])=>[k,v[0],T.filter(t=>t.d===k).length,v[1]])].forEach(([k,n,c,col])=>{
     const b=document.createElement("button");b.className="chip";b.dataset.k=k;b.style.setProperty("--c",col);b.innerHTML=`<i></i>${n}<em>${c}</em>`;b.onclick=()=>{dept=k;render()};$("#chips").appendChild(b)})}
-$("#meta").innerHTML=`<button class="gear" id="gear" aria-label="Settings" title="Settings (,)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><span class="adm">SuperAdmin<i></i></span>`;
+$("#meta").innerHTML=`<button class="gear" id="gear" aria-label="Settings" title="Settings (,)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><span class="adm" id="adm"><span id="admn"></span><i></i></span><button class="gear" id="lgo" aria-label="Sign out" title="Sign out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9M6.4 6.6a8 8 0 1011.2 0"/></svg></button>`;
 $("#q").addEventListener("focus",e=>e.target.removeAttribute("readonly"));
 $("#q").addEventListener("blur",e=>{if(!e.target.value)e.target.setAttribute("readonly","")});
 [0,300,900,2000,4000].forEach(t=>setTimeout(()=>{const i=$("#q");if(document.activeElement!==i&&i.value!==q){i.value=q}},t));
@@ -603,6 +616,89 @@ $("#rs").onclick=()=>{if(!confirm("Reset settings, favourites and recent items?"
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{if(cfg.theme==="auto")apply()});
 document.querySelector(".brand img").onclick=e=>{const p=pos(e);burst(p.x,p.y,"#b6f24a",16);if(!calm())e.currentTarget.animate([{transform:"rotate(0)"},{transform:"rotate(360deg) scale(1.25)"},{transform:"rotate(360deg)"}],{duration:700,easing:"cubic-bezier(.34,1.56,.64,1)"})};
 apply();
+
+/* ===== Secure session layer ===== */
+const _E="aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J6UEI3NTA3RGJfWWxkd0Vfd2dTVE9hajdBU245ZE1qcWhzLWYzc3c5Z05YQUF6QW1GbDhSbFlQTWFGV1llVi1BZ0gvZXhlYw==";
+const API=/^https?:/.test(_E)?_E:atob(_E);
+const DEV=(()=>{try{let d=localStorage.getItem("_d");if(!d||d.length<20){const a=new Uint8Array(18);crypto.getRandomValues(a);d=[...a].map(x=>x.toString(36).padStart(2,"0")).join("");localStorage.setItem("_d",d)}return d.slice(0,40)}catch(e){return "nodev"}})();
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(b,quiet){
+  b.t=TOK;b.d=DEV;
+  try{
+    const r=await fetch(API,{method:"POST",body:JSON.stringify(b),headers:{"Content-Type":"text/plain;charset=utf-8"},cache:"no-store",referrerPolicy:"no-referrer"});
+    const j=await r.json();
+    if(j&&j.code==="EXPIRED"&&!quiet&&authed)lock("Session expired. Please sign in again.");
+    return j||{ok:false};
+  }catch(e){return{ok:false,m:"Network error. Check your connection."}}
+}
+async function go(id,i){
+  const w=window.open("about:blank","_blank");if(w)w.opener=null;
+  const r=await api({a:"open",id,i:i||0});
+  if(r&&r.ok&&r.u){if(w)w.location.replace(r.u);else window.open(r.u,"_blank","noopener")}
+  else if(w)w.close();
+}
+function applyAssets(a){
+  if(!a)return;
+  document.querySelectorAll(".brand img,.sp-logo img").forEach(i=>{i.referrerPolicy="no-referrer";i.src=a.logo;i.style.display=""});
+  let l=document.querySelector("link[rel=icon]");if(!l){l=document.createElement("link");l.rel="icon";document.head.appendChild(l)}l.href=a.logo;
+  if(a.font&&!document.getElementById("fnt")){const f=document.createElement("link");f.id="fnt";f.rel="stylesheet";f.referrerPolicy="no-referrer";f.href=a.font;document.head.appendChild(f)}
+}
+function showLogin(msg,ok){
+  const e=$("#lge");e.textContent=msg||"";e.className="lgerr"+(ok?" ok":"");
+  $("#lgp").value="";$("#lgb").disabled=false;$("#lgb").textContent="Sign in";$("#lg").hidden=false;
+  setTimeout(()=>($("#lgu").value?$("#lgp"):$("#lgu")).focus(),80);
+}
+function lock(msg){
+  const had=TOK;authed=false;USER=null;TOK=null;T=[];DJ=[];q="";$("#q").value="";
+  try{sessionStorage.removeItem("_s")}catch(e){}
+  clearTimeout(lt);document.body.classList.add("locked");
+  document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+  document.querySelectorAll(".toast").forEach(x=>x.remove());
+  if(had)fetch(API,{method:"POST",body:JSON.stringify({a:"logout",t:had,d:DEV}),headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:true,referrerPolicy:"no-referrer"}).catch(()=>{});
+  render();renderRecent();showLogin(msg,false);
+}
+async function boot(){
+  const c=await api({a:"catalog"},true);
+  if(!c.ok||!Array.isArray(c.tools)){TOK=null;try{sessionStorage.removeItem("_s")}catch(e){}return false}
+  T=c.tools;USER=c.user;applyAssets(c.assets);authed=true;
+  $("#admn").textContent=(USER.name||"User")+(USER.role==="admin"?" · Admin":"");
+  const dg=$("#ctb");if(dg)dg.closest(".sg").hidden=USER.role!=="admin";
+  $("#lg").hidden=true;document.body.classList.remove("locked");
+  enter=true;apply();bump();return true;
+}
+let lt=null;const IDLE=15*60e3;
+function bump(){if(!authed)return;clearTimeout(lt);lt=setTimeout(()=>lock("Signed out due to inactivity."),IDLE)}
+["pointerdown","keydown","touchstart","scroll","mousemove"].forEach(ev=>addEventListener(ev,bump,{passive:true,capture:true}));
+setInterval(async()=>{if(!authed)return;const r=await api({a:"ping"},true);if(r&&r.code==="EXPIRED")lock("Session ended. Please sign in again.")},90000);
+document.addEventListener("visibilitychange",async()=>{if(!document.hidden&&authed){const r=await api({a:"ping"},true);if(r&&r.code==="EXPIRED")lock("Session expired. Please sign in again.")}});
+$("#lgo").onclick=()=>lock("Signed out.");
+$("#lgs").onclick=()=>{const p=$("#lgp"),h=p.type==="password";p.type=h?"text":"password";$("#lgs").textContent=h?"HIDE":"SHOW"};
+$("#lgp").addEventListener("keyup",e=>{$("#lgc").hidden=!(e.getModifierState&&e.getModifierState("CapsLock"))});
+$("#lgf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const u=$("#lgu").value.trim(),p=$("#lgp").value;
+  if(!u||!p){$("#lge").textContent="Enter username and password.";return}
+  $("#lgb").disabled=true;$("#lgb").textContent="Verifying…";$("#lge").textContent="";
+  const r=await api({a:"login",u,p},true);
+  $("#lgp").value="";
+  if(r&&r.ok&&r.token){
+    TOK=r.token;try{sessionStorage.setItem("_s",TOK)}catch(x){}
+    $("#lgu").value="";
+    if(await boot())return;
+    $("#lge").textContent="Could not load your workspace. Try again.";
+  }else $("#lge").textContent=(r&&r.m)||"Sign-in failed.";
+  $("#lgb").disabled=false;$("#lgb").textContent="Sign in";
+  const f=$("#lgf");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");$("#lgp").focus();
+});
+/* deterrents (not a security boundary — real protection is server-side) */
+addEventListener("contextmenu",e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});
+addEventListener("keydown",e=>{const k=(e.key||"").toLowerCase();if(k==="f12"||((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s"||(e.shiftKey&&"ijc".includes(k)))))e.preventDefault()},true);
+addEventListener("dragstart",e=>e.preventDefault());
+async function resume(){
+  let t=null;try{t=sessionStorage.getItem("_s")}catch(e){}
+  if(t){TOK=t;if(await boot())return;}
+  showLogin("");
+}
 
 /* ===== Splash controller ===== */
 (function(){
@@ -649,7 +745,7 @@ apply();
   const IDLE_MS=60000,AWAY_MS=30000;
   let mode=null,idleT=null,loopT=null,hiddenAt=0,retT=null;
   function showSplash(m,label){
-    if(!ready||mode)return;mode=m;
+    if(!ready||mode||!authed)return;mode=m;
     sp.style.display="";void sp.offsetWidth;sp.classList.remove("out");document.body.classList.add("loading");
     let v=0;const step=()=>{v=v>=100?0:v+Math.random()*9+3;bar.style.width=Math.min(v,100)+"%";pt.textContent=(m==="idle"?"IDLE":Math.round(Math.min(v,100))+"%")};
     tx.textContent=label;step();loopT=setInterval(step,300);
@@ -763,24 +859,15 @@ apply();
 
 /* ===== Server & connectivity test (password protected) ===== */
 (function(){
-  const OK=7834890999945500;
-  const H=x=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
-  const pw=$("#pwdlg"),pin=$("#pwin"),perr=$("#pwerr"),ct=$("#ctest"),svg=$("#ctsvg"),SL=1500,TO=8000,NS="http://www.w3.org/2000/svg";
+  
+  const ct=$("#ctest"),svg=$("#ctsvg"),SL=1500,TO=8000,NS=["http:","","www.w3.org","2000","svg"].join("/");
   const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
   let tok=0,ctl=null,jobs=[],res=[];
 
-  /* ---- password gate ---- */
-  function openPw(){pin.value="";perr.hidden=true;pw.showModal();setTimeout(()=>pin.focus(),60)}
-  function tryPw(){
-    if(H(pin.value.trim())===OK){pw.close();ct.showModal();run()}
-    else{perr.hidden=false;pin.value="";pin.focus();pw.classList.remove("shake");void pw.offsetWidth;pw.classList.add("shake")}
-  }
-  $("#ctb").onclick=()=>{$("#sdlg").close();openPw()};
-  $("#pwgo").onclick=tryPw;$("#pwx").onclick=()=>pw.close();
-  pin.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();tryPw()}};
-  pw.addEventListener("click",e=>{if(e.target===pw)pw.close()});
+  /* ---- admin-only (server verified) ---- */
+  $("#ctb").onclick=async()=>{if(!USER||USER.role!=="admin")return;$("#sdlg").close();const r=await api({a:"diag"});if(!r.ok||!r.items)return;DJ=r.items;ct.showModal();run()};
   $("#ctx").onclick=()=>ct.close();$("#ctrun").onclick=()=>run();
-  ct.addEventListener("close",()=>{tok++;ctl&&ctl.abort()});
+  ct.addEventListener("close",()=>{tok++;ctl&&ctl.abort();jobs.forEach(j=>{j.u=""});DJ=[]});
 
   /* ---- probe ---- */
   async function probe(url,sig){
@@ -793,13 +880,7 @@ apply();
   const host=u=>{try{return new URL(u).host+new URL(u).pathname.replace(/\/$/,"")}catch(e){return u}};
 
   function build(){
-    jobs=[
-      {g:"c",n:"Internet connection",sub:"gstatic.com",u:"https://www.gstatic.com/generate_204",off:!navigator.onLine},
-      {g:"c",n:"Portal host",sub:"pristinepearl.github.io",u:B+"Home/alt-logo.png"},
-      {g:"c",n:"App Backend",sub:"server",u:"https://script.google.com/"},
-      {g:"c",n:"Cloud Storage",sub:"server",u:"https://docs.google.com/"}
-    ];
-    T.forEach(t=>{const list=t.pick?t.pick.map(([l,u])=>[t.n+" · "+l,u]):(t.u?[[t.n,t.u]]:[]);list.forEach(([n,u])=>jobs.push({g:"t",n,sub:host(u),u,d:t.d,id:t.id}))});
+    jobs=DJ.map(x=>({g:x.g,n:x.n,sub:x.g==="c"?x.sub:(D[x.d]?D[x.d][0]:""),u:x.u,d:x.d,id:x.id,off:x.k==="net"&&!navigator.onLine}));
     res=new Array(jobs.length).fill(null);
     /* list */
     const L=$("#ctlist");L.innerHTML="";let last="";
@@ -883,14 +964,15 @@ apply();
     if(!res.some(Boolean))return;
     const esc=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',now=new Date(),pad=n=>String(n).padStart(2,"0");
     const okms=res.filter(r=>r&&r.ok).map(r=>r.ms),S={o:0,sl:0,f:0};res.forEach(r=>{if(!r)return;const c=cls(r);c==="ok"?S.o++:c==="slow"?S.sl++:S.f++});
-    const L=[["Pristine Automation Support - Server & connectivity test"],["Generated",now.toLocaleString()],["Overall result",$("#ctvd").textContent],["Online",S.o],["Slow",S.sl],["Failed",S.f],["Average ms",okms.length?Math.round(okms.reduce((a,b)=>a+b,0)/okms.length):"-"],[],["Status","Type","Department","Name","URL","Response (ms)","Detail"]];
-    jobs.forEach((j,i)=>{const r=res[i],c=r?cls(r):null;L.push([r?(c==="bad"?"FAILED":c==="slow"?"SLOW":"ONLINE"):"NOT TESTED",j.g==="c"?"Connectivity":"Tool",j.d&&D[j.d]?D[j.d][0]:"",j.n,j.u||"",r&&r.ok?r.ms:"",r?(r.ok?(c==="slow"?"Slow response":"OK"):(r.to?"Timeout":"Unreachable")):""])});
+    const L=[["Pristine Automation Support - Server & connectivity test"],["Generated",now.toLocaleString()],["Overall result",$("#ctvd").textContent],["Online",S.o],["Slow",S.sl],["Failed",S.f],["Average ms",okms.length?Math.round(okms.reduce((a,b)=>a+b,0)/okms.length):"-"],[],["Status","Type","Department","Name","Response (ms)","Detail"]];
+    jobs.forEach((j,i)=>{const r=res[i],c=r?cls(r):null;L.push([r?(c==="bad"?"FAILED":c==="slow"?"SLOW":"ONLINE"):"NOT TESTED",j.g==="c"?"Connectivity":"Tool",j.d&&D[j.d]?D[j.d][0]:"",j.n,r&&r.ok?r.ms:"",r?(r.ok?(c==="slow"?"Slow response":"OK"):(r.to?"Timeout":"Unreachable")):""])});
     const csv="\ufeff"+L.map(r=>r.map(esc).join(",")).join("\r\n"),a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
     a.download="pristine-server-test-"+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+pad(now.getHours())+pad(now.getMinutes())+".csv";
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     const b=e.currentTarget,o=b.textContent;b.textContent="Exported ✓";setTimeout(()=>b.textContent=o,1400)};
 })();
+resume();
 </script>
 </body>
 </html>
