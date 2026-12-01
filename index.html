@@ -392,6 +392,7 @@ html[data-theme=light] #lg{background-image:linear-gradient(rgba(0,0,0,.035) 1px
 #lgf{position:relative;width:min(400px,100%);padding:30px 26px 22px;border-radius:22px;background:var(--p);border:1px solid var(--line);box-shadow:0 30px 80px -30px #000;display:grid;gap:14px;animation:dpop .5s cubic-bezier(.34,1.56,.64,1)}
 #lgf.shake{animation:pwshake .45s}
 .lg-mark{width:64px;height:64px;margin:0 auto;border-radius:18px;display:grid;place-items:center;font:800 22px var(--f);color:var(--acc);background:var(--c2);border:1px solid var(--line);box-shadow:0 0 30px -8px var(--acc)}
+.lg-mark{overflow:hidden;position:relative}.lg-mark img{display:none;width:100%;height:100%;object-fit:contain;padding:9px}.lg-mark.has img{display:block}.lg-mark.has span{display:none}
 #lgf h1{font:800 20px/1.1 var(--f);text-align:center;letter-spacing:.02em}
 #lgf h1 span{color:#3b82f6}
 #lgf small{display:block;text-align:center;margin-top:-6px;font:400 10px var(--m);letter-spacing:.2em;color:var(--mute)}
@@ -408,15 +409,52 @@ html[data-theme=light] #lg{background-image:linear-gradient(rgba(0,0,0,.035) 1px
 #lgb:disabled{opacity:.6;cursor:wait}
 body.locked .bar,body.locked main{visibility:hidden}
 #lgo{margin-left:2px}
-.opt{width:100%;cursor:pointer;font-size:14px;background:var(--c2)}
+.opt{width:100%;cursor:pointer;font-size:14px;background:var(--c2);gap:12px;justify-content:flex-start;padding:0 14px 0 8px}
+.opt b{flex:1;text-align:left;font-weight:600}
+.opt .oi{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+.opt .oi svg{width:24px;height:24px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.opt .oi svg text{fill:var(--c);stroke:none;font:700 8px var(--m)}
+#dlg{max-height:90vh;overflow:auto}
 
+
+/* ===== Picker tiles ===== */
+#dlg{width:min(580px,94vw);max-height:92vh;overflow:auto;padding:24px 20px 14px}
+#dlg .dh{display:flex;align-items:center;gap:14px}
+#dlg .dh .ico{--c:var(--c);width:52px;height:52px;border-radius:15px}
+#dlg .dh h2{font:800 22px/1.1 var(--f);letter-spacing:-.01em}
+#dlg .dh p{margin:4px 0 0;font:400 11px var(--m);letter-spacing:.08em;color:var(--mute)}
+#do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+@media(max-width:420px){#do{grid-template-columns:1fr}}
+.tile{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:150px;padding:14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 62%),var(--c2);cursor:pointer;text-align:left;color:inherit;animation:tilein .6s calc(var(--i)*80ms + 120ms) cubic-bezier(.34,1.5,.64,1) backwards;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,border-color .25s}
+.tile:last-child:nth-child(odd){grid-column:1/-1;min-height:110px}
+@keyframes tilein{from{opacity:0;transform:translateY(26px) scale(.86) rotate(-3deg)}}
+.tile:hover,.tile:focus-visible{transform:translateY(-5px) scale(1.025);border-color:var(--c);box-shadow:0 18px 38px -16px var(--c)}
+.tile:active{transform:scale(.95)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--c) 25%,transparent) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
+.tile:hover::after{transform:translateX(120%)}
+.tile .tg{position:relative;width:62px;height:62px;display:grid;place-items:center;margin-bottom:10px}
+.tile .tg::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);animation:sr 10s linear infinite}
+.tile .tg::after{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 6%,transparent) 70%);animation:tpulse 2.4s ease-in-out infinite alternate}
+@keyframes tpulse{from{transform:scale(.88);opacity:.7}to{transform:scale(1.06);opacity:1}}
+.tile .tg svg{position:relative;z-index:1;width:34px;height:34px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible;animation:tfloat 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 55%,transparent))}
+.tile .tg svg text{fill:var(--c);stroke:none;font:700 8px var(--m)}
+@keyframes tfloat{to{transform:translateY(-3px) rotate(3deg)}}
+.tile:hover .tg svg{animation:wig .6s ease,tfloat 2.6s .6s ease-in-out infinite alternate}
+.tile b{font:700 16px/1.15 var(--f)}
+.tile small{font:400 10.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.tile .gt{position:absolute;right:13px;top:11px;font-size:16px;color:var(--mute);transition:.25s}
+.tile:hover .gt{color:var(--c);transform:translate(3px,-3px)}
+.tile .wmk{position:absolute;right:-12px;bottom:-18px;width:100px;height:100px;opacity:.07;z-index:-1;pointer-events:none}
+.tile .wmk svg{width:100%;height:100%;fill:none;stroke:var(--c);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.tile .wmk *{animation:none!important}
+.no-anim .tile .tg::before,.no-anim .tile .tg::after,.no-anim .tile .tg svg{animation:none}
 </style>
 </head>
 <body class="loading skel locked">
 <canvas id="bgfx" aria-hidden="true"></canvas>
 <div id="lg" role="dialog" aria-modal="true" aria-label="Sign in">
   <form id="lgf" autocomplete="on" novalidate>
-    <div class="lg-mark">PP</div>
+    <div class="lg-mark"><img id="lgimg" alt="" referrerpolicy="no-referrer"><span>PP</span></div>
     <div><h1>PRISTINE <span>AUTOMATION SUPPORT</span></h1></div>
     <small>SECURE SIGN-IN</small>
     <label>Username<input id="lgu" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" required></label>
@@ -490,7 +528,7 @@ body.locked .bar,body.locked main{visibility:hidden}
   </div>
   <div class="ct-ft"><span class="ct-vd" id="ctvd"></span><div class="btns"><button id="ctcopy">Copy report</button><button id="ctexp">Export report</button><button id="ctrun">Run again</button></div></div>
 </dialog>
-<dialog id="dlg"><h2 id="dt"></h2><p>Choose a location to continue.</p><div id="do"></div><button class="close" id="dc">Cancel</button></dialog>
+<dialog id="dlg"><div class="dh"><span class="ico" id="dti"></span><div><h2 id="dt"></h2><p>Choose where you want to go</p></div></div><div id="do"></div><button class="close" id="dc">Cancel</button></dialog>
 
 <script>
 const D={fin:["Finance","#b6f24a"],pur:["Purchase","#ffb648"],ta:["TA","#2dd4bf"],sam:["Samples & Distribution","#a78bfa"],dep:["Depot","#62c9ff"],gen:["General","#8b9cff"],hr:["HR","#f472b6"],prn:["Prints","#fb7185"],emr:["Emerald","#34d399"],pdk:["Pearl Desk","#f59e0b"]};
@@ -504,7 +542,7 @@ const by=id=>T.find(t=>t.id===id);
 const star='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
 const hl=n=>{const s=q.trim();if(!s)return n;const i=n.toLowerCase().indexOf(s.toLowerCase());return i<0?n:n.slice(0,i)+"<mark>"+n.slice(i,i+s.length)+"</mark>"+n.slice(i+s.length)};
 const row=(c,l,a)=>a&&a.length?`<div class="col ${c}"><label>${l}</label><div class="nm">${a.map(n=>`<span>${hl(n)}</span>`).join("")}</div></div>`:"";
-const IC={"ostrack": "<rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" rx=\"4\"/><path class=\"a-p\" d=\"M10 13l2 2 3-3M10 21l2 2 3-3\"/><path d=\"M19 14h4M19 22h4\"/>", "cheque": "<rect x=\"3\" y=\"8\" width=\"26\" height=\"16\" rx=\"3\"/><path d=\"M8 14h9M8 18h5M22 17l2 2 3-4\"/><path class=\"a-x\" d=\"M5 10v12\" stroke-dasharray=\"2 2\"/>", "acc": "<rect x=\"6\" y=\"4\" width=\"20\" height=\"24\" rx=\"3\"/><path class=\"a-p\" d=\"M11 12l2 2 4-4M11 20l2 2 4-4\"/><path d=\"M20 13h2M20 21h2\"/>", "sales": "<path d=\"M4 27h24\"/><path class=\"a-gr\" d=\"M8 23v-6\"/><path class=\"a-gr\" style=\"animation-delay:.2s\" d=\"M14 23V11\"/><path class=\"a-gr\" style=\"animation-delay:.4s\" d=\"M20 23v-8\"/><path class=\"a-gr\" style=\"animation-delay:.6s\" d=\"M26 23V6\"/>", "rms": "<path d=\"M8 4h16v24l-4-2.5-4 2.5-4-2.5L8 28z\"/><path class=\"a-p\" d=\"M12 11h8M12 16h8M12 21h4\"/>", "sku": "<path d=\"M16 5l11 6v13l-11 6-11-6V11z\"/><path d=\"M5 11l11 6 11-6M16 17v13\"/><path class=\"a-p\" d=\"M27 2v5M24.5 4.5h5\"/>", "km": "<path class=\"a-dash\" d=\"M5 26c7 0 4-9 11-9s5-8 8-8\"/><circle cx=\"5\" cy=\"26\" r=\"2\"/><path class=\"a-bob\" d=\"M25 3a4 4 0 014 4c0 4-4 8-4 8s-4-4-4-8a4 4 0 014-4z\"/>", "desk": "<rect x=\"4\" y=\"10\" width=\"24\" height=\"17\" rx=\"3\"/><path d=\"M12 10V7a2 2 0 012-2h4a2 2 0 012 2v3M4 18h24\"/><path class=\"a-p\" d=\"M14 18v3h4v-3\"/>", "samples": "<path d=\"M12 4h8M14 4v8l-7 13a2.5 2.5 0 002.2 3.5h13.6A2.5 2.5 0 0025 25l-7-13V4\"/><path d=\"M10 21h12\"/><circle class=\"a-bob\" cx=\"16\" cy=\"24\" r=\"1.3\"/>", "stat": "<path class=\"a-bob\" d=\"M5 27l2-7L21 6l5 5L12 25z\"/><path d=\"M18 9l5 5M5 27l7-2\"/>", "carton": "<path d=\"M4 10l12-6 12 6v12l-12 6-12-6z\"/><path d=\"M4 10l12 6 12-6M16 16v12\"/><path class=\"a-dash\" d=\"M10 7l12 6\"/>", "sret": "<path class=\"a-dash\" d=\"M5 14a11 11 0 1111 13\"/><path d=\"M4 7v7h7\"/><rect class=\"a-p\" x=\"12\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"/>", "dtrack": "<path d=\"M3 9h15v13H3z\"/><path d=\"M18 13h6l4 4v5H18z\"/><circle class=\"a-bob\" cx=\"9\" cy=\"23\" r=\"2.5\"/><circle class=\"a-bob\" cx=\"23\" cy=\"23\" r=\"2.5\"/><path class=\"a-p\" d=\"M7 14h7\"/>", "depot": "<path class=\"a-bob\" d=\"M3 13L16 4l13 9\"/><path d=\"M5 13v15h22V13\"/><path d=\"M10 28V18h12v10M10 23h12\"/>", "man": "<circle class=\"a-bob\" cx=\"11\" cy=\"10\" r=\"4\"/><circle cx=\"23\" cy=\"11\" r=\"3\"/><path d=\"M3 27c0-5 4-8 8-8s8 3 8 8M20 20c1-.6 2-.8 3-.8 4 0 6 3 6 8\"/>", "docs": "<path d=\"M7 3h13l6 6v20H7z\"/><path d=\"M20 3v6h6\"/><path class=\"a-p\" d=\"M11 15h10M11 20h10M11 25h6\"/>", "hr": "<rect x=\"5\" y=\"4\" width=\"22\" height=\"24\" rx=\"3\"/><circle class=\"a-bob\" cx=\"16\" cy=\"14\" r=\"3.5\"/><path d=\"M9 25c1-4 4-5 7-5s6 1 7 5M13 4v2h6V4\"/>", "prints": "<path d=\"M9 11V4h14v7M9 23H5V11h22v12h-4\"/><rect x=\"9\" y=\"18\" width=\"14\" height=\"10\" rx=\"1\"/><path class=\"a-p\" d=\"M12 22h8M12 25h5\"/>", "pdftool": "<path d=\"M7 3h13l6 6v20H7z\"/><path d=\"M20 3v6h6\"/><path class=\"a-p\" d=\"M11 16h10M11 21h10\"/><path d=\"M11 26h5\"/>", "vgen": "<path d=\"M6 4h20v24l-3.3-2.4L19.3 28 16 25.6 12.7 28l-3.4-2.4L6 28z\"/><path class=\"a-p\" d=\"M11 11h10M11 16h10\"/><path d=\"M11 21h6\"/>", "mis": "<path d=\"M16 4v12h12A12 12 0 0016 4z\"/><path class=\"a-bob\" d=\"M14 8a11 11 0 1010 10\"/>", "pdesk": "<rect x=\"4\" y=\"10\" width=\"24\" height=\"17\" rx=\"3\"/><path d=\"M12 10V7a2 2 0 012-2h4a2 2 0 012 2v3M4 18h24\"/><path class=\"a-p\" d=\"M14 18v3h4v-3\"/>"};
+const IC={"ostrack": "<rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" rx=\"4\"/><path class=\"a-p\" d=\"M10 13l2 2 3-3M10 21l2 2 3-3\"/><path d=\"M19 14h4M19 22h4\"/>", "cheque": "<rect x=\"3\" y=\"8\" width=\"26\" height=\"16\" rx=\"3\"/><path d=\"M8 14h9M8 18h5M22 17l2 2 3-4\"/><path class=\"a-x\" d=\"M5 10v12\" stroke-dasharray=\"2 2\"/>", "acc": "<rect x=\"6\" y=\"4\" width=\"20\" height=\"24\" rx=\"3\"/><path class=\"a-p\" d=\"M11 12l2 2 4-4M11 20l2 2 4-4\"/><path d=\"M20 13h2M20 21h2\"/>", "sales": "<path d=\"M4 27h24\"/><path class=\"a-gr\" d=\"M8 23v-6\"/><path class=\"a-gr\" style=\"animation-delay:.2s\" d=\"M14 23V11\"/><path class=\"a-gr\" style=\"animation-delay:.4s\" d=\"M20 23v-8\"/><path class=\"a-gr\" style=\"animation-delay:.6s\" d=\"M26 23V6\"/>", "rms": "<path d=\"M8 4h16v24l-4-2.5-4 2.5-4-2.5L8 28z\"/><path class=\"a-p\" d=\"M12 11h8M12 16h8M12 21h4\"/>", "sku": "<path d=\"M16 5l11 6v13l-11 6-11-6V11z\"/><path d=\"M5 11l11 6 11-6M16 17v13\"/><path class=\"a-p\" d=\"M27 2v5M24.5 4.5h5\"/>", "km": "<path class=\"a-dash\" d=\"M5 26c7 0 4-9 11-9s5-8 8-8\"/><circle cx=\"5\" cy=\"26\" r=\"2\"/><path class=\"a-bob\" d=\"M25 3a4 4 0 014 4c0 4-4 8-4 8s-4-4-4-8a4 4 0 014-4z\"/>", "desk": "<rect x=\"4\" y=\"10\" width=\"24\" height=\"17\" rx=\"3\"/><path d=\"M12 10V7a2 2 0 012-2h4a2 2 0 012 2v3M4 18h24\"/><path class=\"a-p\" d=\"M14 18v3h4v-3\"/>", "samples": "<path d=\"M12 4h8M14 4v8l-7 13a2.5 2.5 0 002.2 3.5h13.6A2.5 2.5 0 0025 25l-7-13V4\"/><path d=\"M10 21h12\"/><circle class=\"a-bob\" cx=\"16\" cy=\"24\" r=\"1.3\"/>", "stat": "<path class=\"a-bob\" d=\"M5 27l2-7L21 6l5 5L12 25z\"/><path d=\"M18 9l5 5M5 27l7-2\"/>", "carton": "<path d=\"M4 10l12-6 12 6v12l-12 6-12-6z\"/><path d=\"M4 10l12 6 12-6M16 16v12\"/><path class=\"a-dash\" d=\"M10 7l12 6\"/>", "sret": "<path class=\"a-dash\" d=\"M5 14a11 11 0 1111 13\"/><path d=\"M4 7v7h7\"/><rect class=\"a-p\" x=\"12\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.5\"/>", "dtrack": "<path d=\"M3 9h15v13H3z\"/><path d=\"M18 13h6l4 4v5H18z\"/><circle class=\"a-bob\" cx=\"9\" cy=\"23\" r=\"2.5\"/><circle class=\"a-bob\" cx=\"23\" cy=\"23\" r=\"2.5\"/><path class=\"a-p\" d=\"M7 14h7\"/>", "depot": "<path class=\"a-bob\" d=\"M3 13L16 4l13 9\"/><path d=\"M5 13v15h22V13\"/><path d=\"M10 28V18h12v10M10 23h12\"/>", "man": "<circle class=\"a-bob\" cx=\"11\" cy=\"10\" r=\"4\"/><circle cx=\"23\" cy=\"11\" r=\"3\"/><path d=\"M3 27c0-5 4-8 8-8s8 3 8 8M20 20c1-.6 2-.8 3-.8 4 0 6 3 6 8\"/>", "docs": "<path d=\"M7 3h13l6 6v20H7z\"/><path d=\"M20 3v6h6\"/><path class=\"a-p\" d=\"M11 15h10M11 20h10M11 25h6\"/>", "hr": "<rect x=\"5\" y=\"4\" width=\"22\" height=\"24\" rx=\"3\"/><circle class=\"a-bob\" cx=\"16\" cy=\"14\" r=\"3.5\"/><path d=\"M9 25c1-4 4-5 7-5s6 1 7 5M13 4v2h6V4\"/>", "prints": "<path d=\"M9 11V4h14v7M9 23H5V11h22v12h-4\"/><rect x=\"9\" y=\"18\" width=\"14\" height=\"10\" rx=\"1\"/><path class=\"a-p\" d=\"M12 22h8M12 25h5\"/>", "pdftool": "<path d=\"M7 3h13l6 6v20H7z\"/><path d=\"M20 3v6h6\"/><path class=\"a-p\" d=\"M11 16h10M11 21h10\"/><path d=\"M11 26h5\"/>", "vgen": "<path d=\"M6 4h20v24l-3.3-2.4L19.3 28 16 25.6 12.7 28l-3.4-2.4L6 28z\"/><path class=\"a-p\" d=\"M11 11h10M11 16h10\"/><path d=\"M11 21h6\"/>", "mis": "<path d=\"M16 4v12h12A12 12 0 0016 4z\"/><path class=\"a-bob\" d=\"M14 8a11 11 0 1010 10\"/>", "pdesk": "<path d=\"M4 24a12 12 0 0124 0\"/><path class=\"a-dash\" d=\"M8.5 24a7.5 7.5 0 0115 0\"/><path d=\"M16 12v2M7.5 15.5l1.4 1.4M24.5 15.5l-1.4 1.4\"/><path class=\"a-bob\" d=\"M16 24l5-7\"/><circle cx=\"16\" cy=\"24\" r=\"2.2\"/><path d=\"M5 28.5h22\"/><circle class=\"a-p\" cx=\"26\" cy=\"6.5\" r=\"3\"/>"};
 const ico=id=>`<svg viewBox="0 0 32 32" aria-hidden="true">${IC[id]||""}</svg>`;
 const mono=n=>n.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 const calm=()=>document.body.classList.contains("no-anim")||matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -522,7 +560,7 @@ function card(t){
   const el=document.createElement("div");el.className="card";el.dataset.id=t.id;el.style.setProperty("--c",D[t.d][1]);
   el.tabIndex=0;el.setAttribute("role","button");
   const p=row("e","Entry",t.e)+row("v","Viewer",t.v)+row("u","Users",t.x);
-  el.innerHTML=`<div class="top"><span class="ico">${ico(t.id)}</span><div><h3>${t.n}${t.pick?"<s>2 sites</s>":""}</h3><p>${t.t}</p></div></div><span class="arr">↗</span>${p?`<div class="ppl">${p}</div>`:""}<span class="wm">${ico(t.id)}</span>`;
+  el.innerHTML=`<div class="top"><span class="ico">${ico(t.id)}</span><div><h3>${t.n}${t.pick?"<s>"+t.pick.length+" sites</s>":""}</h3><p>${t.t}</p></div></div><span class="arr">↗</span>${p?`<div class="ppl">${p}</div>`:""}<span class="wm">${ico(t.id)}</span>`;
   const s=document.createElement("span");s.className="star";s.setAttribute("role","button");s.tabIndex=0;s.setAttribute("aria-label","Pin "+t.n);s.setAttribute("aria-pressed",favs.includes(t.id));s.innerHTML=star;if(jp===t.id)s.classList.add("boing");
   const tog=e=>{e.preventDefault();e.stopPropagation();const on=!favs.includes(t.id);favs=on?[...favs,t.id]:favs.filter(x=>x!==t.id);st.set("fav3",favs);if(on){const r=s.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,"#ffb648",12,true);jp=t.id}render();jp=null};
   s.onclick=tog;s.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")tog(e)};el.appendChild(s);
@@ -532,7 +570,14 @@ function card(t){
 }
 function openProcess(w){$("#pt").textContent=w.n;$("#ps").textContent=w.t;$("#pdlg").showModal()}
 function visit(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,6);st.set("rec3",recent);renderRecent()}
-function openPick(t){$("#dt").textContent=t.n;$("#do").innerHTML=t.pick.map((l,i)=>`<button type="button" class="opt" data-i="${i}">${esc(l)}<span>↗</span></button>`).join("");$("#do").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{$("#dlg").close();go(t.id,+b.dataset.i)});$("#dlg").showModal()}
+const PI={"finance":'<circle cx="16" cy="16" r="11"/><path d="M11 10h10M11 14h10M12 10c7 0 7 8 0 8l7 6"/>',"hr":'<circle class="a-bob" cx="16" cy="11" r="4.5"/><path d="M6 27c1-6 5-8 10-8s9 2 10 8"/>',"commercial ho":'<path d="M6 28V6h13v22M19 14h7v14M4 28h24"/><path class="a-p" d="M10 11h5M10 16h5M10 21h5"/>',"pmt":'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.4"/><path class="a-bob" d="M16 16l9-9M25 7v4M25 7h-4"/>',"depot":'<path class="a-bob" d="M3 13L16 4l13 9"/><path d="M5 13v15h22V13"/><path d="M10 28V18h12v10M10 23h12"/>',"nutrition":'<path d="M16 10c-5-4-12 0-10 8s7 11 10 9c3 2 8-1 10-9s-5-12-10-8z"/><path class="a-bob" d="M16 10c0-3 2-5 5-6"/>',"commercial tn01":'<path d="M16 29s-9-8-9-15a9 9 0 0118 0c0 7-9 15-9 15z"/><text x="16" y="17" text-anchor="middle">01</text>',"commercial tn02":'<path d="M16 29s-9-8-9-15a9 9 0 0118 0c0 7-9 15-9 15z"/><text x="16" y="17" text-anchor="middle">02</text>'};
+const PM={"finance":["#b6f24a","finance","Finance team"],"hr":["#f472b6","hr","HR team"],"commercial ho":["#62c9ff","commercial ho","Head office"],"pmt":["#ffb648","pmt","PMT team"],"depot":["#8b9cff","depot","Depot team"],"nutrition":["#34d399","nutrition","Nutrition team"],"commercial tn01":["#2dd4bf","commercial tn01","Region TN01"],"commercial tn02":["#a78bfa","commercial tn02","Region TN02"]};
+function openPick(t){
+  const dl=$("#dlg"),col=D[t.d][1];dl.style.setProperty("--c",col);$("#dt").textContent=t.n;$("#dti").innerHTML=ico(t.id);
+  $("#do").innerHTML=t.pick.map((l,i)=>{const m=PM[l.toLowerCase()],c=m?m[0]:col,g=m?PI[m[1]]:(IC[t.id]||""),sub=m?m[2]:"Open site";
+    return `<button type="button" class="tile" data-i="${i}" style="--c:${c};--i:${i}"><span class="tg"><svg viewBox="0 0 32 32" aria-hidden="true">${g}</svg></span><span class="gt">↗</span><b>${esc(l)}</b><small>${esc(sub)}</small><span class="wmk"><svg viewBox="0 0 32 32" aria-hidden="true">${g}</svg></span></button>`}).join("");
+  $("#do").querySelectorAll(".tile").forEach(b=>b.onclick=e=>{const p=pos(e);burst(p.x,p.y,b.style.getPropertyValue("--c"),16);dl.close();go(t.id,+b.dataset.i)});
+  dl.showModal()}
 function chipEl(t,fav){const a=document.createElement("div");a.style.setProperty("--c",D[t.d][1]);a.tabIndex=0;a.setAttribute("role","button");
   if(t.pick)a.onclick=e=>{fx(e,t);visit(t.id);openPick(t)};else{a.onclick=e=>{fx(e,t);visit(t.id);go(t.id)}}
   a.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();a.onclick(e)}};
@@ -971,6 +1016,11 @@ async function resume(){
     a.download="pristine-server-test-"+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+pad(now.getHours())+pad(now.getMinutes())+".csv";
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     const b=e.currentTarget,o=b.textContent;b.textContent="Exported ✓";setTimeout(()=>b.textContent=o,1400)};
+})();
+(function(){
+  const LOGO="https://pristinepearl.github.io/Home/alt-logo.png",FONT="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap";
+  applyAssets({logo:LOGO,font:FONT});
+  const i=$("#lgimg"),m=i.parentNode;i.onload=()=>m.classList.add("has");i.onerror=()=>m.classList.remove("has");i.src=LOGO;if(i.complete&&i.naturalWidth)m.classList.add("has");
 })();
 resume();
 </script>
