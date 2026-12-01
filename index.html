@@ -420,7 +420,7 @@ body.locked .bar,body.locked main{visibility:hidden}
 /* ===== Picker tiles ===== */
 #dlg{width:min(580px,94vw);max-height:92vh;overflow:auto;padding:24px 20px 14px}
 #dlg .dh{display:flex;align-items:center;gap:14px}
-#dlg .dh .ico{--c:var(--c);width:52px;height:52px;border-radius:15px}
+#dlg .dh .ico{width:54px;height:54px;border-radius:15px;flex:none}#dlg .dh .ico svg{width:32px;height:32px}#dlg:focus{outline:none}
 #dlg .dh h2{font:800 22px/1.1 var(--f);letter-spacing:-.01em}
 #dlg .dh p{margin:4px 0 0;font:400 11px var(--m);letter-spacing:.08em;color:var(--mute)}
 #do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 6px}
@@ -432,11 +432,11 @@ body.locked .bar,body.locked main{visibility:hidden}
 .tile:active{transform:scale(.95)}
 .tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--c) 25%,transparent) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
 .tile:hover::after{transform:translateX(120%)}
-.tile .tg{position:relative;width:62px;height:62px;display:grid;place-items:center;margin-bottom:10px}
+.tile .tg{position:relative;width:66px;height:66px;min-height:0;display:grid;place-items:center;justify-content:center;align-content:center;margin-bottom:10px;font-size:0}
 .tile .tg::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);animation:sr 10s linear infinite}
 .tile .tg::after{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 6%,transparent) 70%);animation:tpulse 2.4s ease-in-out infinite alternate}
 @keyframes tpulse{from{transform:scale(.88);opacity:.7}to{transform:scale(1.06);opacity:1}}
-.tile .tg svg{position:relative;z-index:1;width:34px;height:34px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible;animation:tfloat 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 55%,transparent))}
+.tile .tg svg{position:relative;z-index:1;width:38px;height:38px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible;animation:tfloat 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 55%,transparent))}
 .tile .tg svg text{fill:var(--c);stroke:none;font:700 8px var(--m)}
 @keyframes tfloat{to{transform:translateY(-3px) rotate(3deg)}}
 .tile:hover .tg svg{animation:wig .6s ease,tfloat 2.6s .6s ease-in-out infinite alternate}
@@ -570,7 +570,7 @@ body.locked .bar,body.locked main{visibility:hidden}
   </div>
   <div class="ct-ft"><span class="ct-vd" id="ctvd"></span><div class="btns"><button id="ctcopy">Copy report</button><button id="ctexp">Export report</button><button id="ctrun">Run again</button></div></div>
 </dialog>
-<dialog id="dlg"><div class="dh"><span class="ico" id="dti"></span><div><h2 id="dt"></h2><p>Choose where you want to go</p></div></div><div id="do"></div><button class="close" id="dc">Cancel</button></dialog>
+<dialog id="dlg" tabindex="-1" autofocus><div class="dh"><span class="ico" id="dti"></span><div><h2 id="dt"></h2><p>Choose where you want to go</p></div></div><div id="do"></div><button class="close" id="dc">Cancel</button></dialog>
 
 <script>
 const D={fin:["Finance","#b6f24a"],pur:["Purchase","#ffb648"],ta:["TA","#2dd4bf"],sam:["Samples & Distribution","#a78bfa"],dep:["Depot","#62c9ff"],gen:["General","#8b9cff"],hr:["HR","#f472b6"],prn:["Prints","#fb7185"],emr:["Emerald","#34d399"],pdk:["Pearl Desk","#f59e0b"]};
@@ -619,7 +619,7 @@ function openPick(t){
   $("#do").innerHTML=t.pick.map((l,i)=>{const m=PM[l.toLowerCase()],c=m?m[0]:col,g=m?PI[m[1]]:(IC[t.id]||""),sub=m?m[2]:"Open site";
     return `<button type="button" class="tile" data-i="${i}" style="--c:${c};--i:${i}"><span class="tg"><svg viewBox="0 0 32 32" aria-hidden="true">${g}</svg></span><span class="gt">↗</span><b>${esc(l)}</b><small>${esc(sub)}</small><span class="wmk"><svg viewBox="0 0 32 32" aria-hidden="true">${g}</svg></span></button>`}).join("");
   $("#do").querySelectorAll(".tile").forEach(b=>b.onclick=e=>{const p=pos(e);burst(p.x,p.y,b.style.getPropertyValue("--c"),16);dl.close();go(t.id,+b.dataset.i)});
-  dl.showModal()}
+  dl.showModal();dl.focus({preventScroll:true})}
 function chipEl(t,fav){const a=document.createElement("div");a.style.setProperty("--c",D[t.d][1]);a.tabIndex=0;a.setAttribute("role","button");
   if(t.pick)a.onclick=e=>{fx(e,t);visit(t.id);openPick(t)};else{a.onclick=e=>{fx(e,t);visit(t.id);go(t.id)}}
   a.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();a.onclick(e)}};
