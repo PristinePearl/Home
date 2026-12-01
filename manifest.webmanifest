@@ -1,0 +1,25 @@
+{
+  "name": "Pristine Automation Support",
+  "short_name": "Pristine",
+  "description": "One stop portal to access all tools & reports",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "https://pristinepearl.github.io/Home/alt-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://pristinepearl.github.io/Home/alt-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
