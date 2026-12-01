@@ -245,7 +245,7 @@ html[data-theme=light] #splash{background-image:linear-gradient(rgba(0,0,0,.035)
 /* animated skeleton */
 #skel{display:none}
 body.skel #skel{display:grid;transition:opacity .3s}
-body.skel #boards,body.skel #recSec,body.skel #favSec,body.skel #wipSec,body.skel .ft{display:none}
+body.skel #boards,body.skel #recSec,body.skel #favSec,body.skel #wipSec,body.skel #niuSec,body.skel .ft{display:none}
 #skel.fade{opacity:0}
 #skel .colm{gap:0;align-content:start}
 .sk-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -493,11 +493,12 @@ body.locked .bar,body.locked main{visibility:hidden}
 @keyframes lcbar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 #instb[hidden]{display:none}#instb{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--line));animation:cpop .6s cubic-bezier(.34,1.56,.64,1)}
 @media (display-mode:standalone){body{overscroll-behavior-y:none}#instg{display:none}}
+.niu span{color:var(--mute);border-style:dashed}.niu~.wipg .card,#niu .card{opacity:.8}#niu .card:hover{opacity:1}#niu .ico{filter:grayscale(.7)}
 </style>
 </head>
 <body class="loading skel locked">
 <canvas id="bgfx" aria-hidden="true"></canvas>
-<div id="lg" role="dialog" aria-modal="true" aria-label="Sign in">
+<div id="lg" hidden role="dialog" aria-modal="true" aria-label="Sign in">
   <form id="lgf" autocomplete="on" novalidate>
     <div class="lg-hero"><div class="sp-logo">
       <svg viewBox="0 0 264 264" aria-hidden="true"><circle class="sp-ring r1" cx="132" cy="132" r="70"/><circle class="sp-ring r2" cx="132" cy="132" r="93"/><circle class="sp-ring r3" cx="132" cy="132" r="116"/><circle class="sp-ring arc" cx="132" cy="132" r="56"/></svg>
@@ -549,6 +550,7 @@ body.locked .bar,body.locked main{visibility:hidden}
   <div class="boards" id="boards"></div>
   <div class="empty" id="empty" hidden><svg viewBox="0 0 64 64"><g class="wob"><circle cx="27" cy="27" r="15"/><path d="M38 38l16 16"/><path d="M22 23a5 5 0 119 2c-2 2-4 2-4 5M27 34v.5" stroke-width="2.4"/></g></svg><br>No tool or person matches that search.</div>
 <div id="wipSec"><div class="ont"><span>● On process</span></div><div class="wipg" id="wip"></div></div>
+<div id="niuSec" hidden><div class="ont niu"><span>● Not in use</span></div><div class="wipg" id="niu"></div></div>
 <footer class="ft">ONE STOP PORTAL TO ACCESS ALL TOOLS<br><small>© PRISTINE PEARL PHARMA PVT LTD.</small></footer>
 </main>
 <dialog id="sdlg"><h2>Settings</h2>
@@ -639,11 +641,11 @@ const match=(t,s)=>!s||[t.n,t.t,D[t.d][0],...(t.e||[]),...(t.v||[]),...(t.x||[])
 const COLS=[["fin","pur","ta"],["sam","emr"],["dep","gen","hr","prn"],["pdk"]];
 function render(){
   const can=window.flipOK&&!enter&&!calm(),old=new Map();
-  if(can)document.querySelectorAll("#boards .card[data-id],#wip .card[data-id]").forEach(c=>old.set(c.dataset.id,{n:c,r:c.getBoundingClientRect()}));
+  if(can)document.querySelectorAll("#boards .card[data-id],#wip .card[data-id],#niu .card[data-id]").forEach(c=>old.set(c.dataset.id,{n:c,r:c.getBoundingClientRect()}));
   _render();
   if(!can)return;
   const seen=new Set();
-  document.querySelectorAll("#boards .card[data-id],#wip .card[data-id]").forEach(c=>{
+  document.querySelectorAll("#boards .card[data-id],#wip .card[data-id],#niu .card[data-id]").forEach(c=>{
     const id=c.dataset.id,o=old.get(id);seen.add(id);
     if(o){const r=c.getBoundingClientRect(),dx=o.r.left-r.left,dy=o.r.top-r.top;
       if(Math.abs(dx)>1||Math.abs(dy)>1)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:560,easing:"cubic-bezier(.22,1,.36,1)"})}
@@ -656,7 +658,7 @@ function _render(){
   const s=q.trim().toLowerCase(),bd=$("#boards");bd.innerHTML="";let shown=0;
   COLS.forEach(keys=>{const col=document.createElement("div");col.className="colm";
     keys.filter(k=>dept==="all"||k===dept).forEach(k=>{
-      const list=T.filter(t=>t.d===k&&!t.low&&match(t,s));if(cfg.az)list.sort((a,b)=>a.n.localeCompare(b.n));if(!list.length)return;shown+=list.length;
+      const list=T.filter(t=>t.d===k&&!t.low&&!t.off&&match(t,s));if(cfg.az)list.sort((a,b)=>a.n.localeCompare(b.n));if(!list.length)return;shown+=list.length;
       const b=document.createElement("section");b.className="board";b.style.setProperty("--c",D[k][1]);
       b.innerHTML=`<div class="bh"><h2>${D[k][0]} ${k==="gen"||k==="prn"||k==="emr"||k==="pdk"?"":"Dept"}</h2></div><div class="list"></div>`;
       const l=b.querySelector(".list");list.forEach(t=>l.appendChild(card(t)));col.appendChild(b)});
@@ -667,9 +669,9 @@ function _render(){
   const wp=$("#wip"),showMis=dept==="all"&&!s;
   wp.innerHTML=showMis?W.map(w=>`<div class="card wip" style="--c:#8590ab"><div class="top"><span class="ico">${ico(w.id)}</span><div><h3>${w.n}</h3><p>${w.t}</p></div></div><span class="pill">On process</span></div>`).join(""):"";
   wp.querySelectorAll(".wip").forEach((el,i)=>{el.tabIndex=0;el.setAttribute("role","button");const go=e=>{if(e&&e.type==="click"){const p=pos(e);ripple(el,p);burst(p.x,p.y,"#ffb648",10)}openProcess(W[i])};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter")go()}});
-  const low=T.filter(t=>t.low&&(dept==="all"||dept===t.d)&&match(t,s));low.forEach(t=>wp.appendChild(card(t)));
-  $("#wipSec").hidden=!authed||!(showMis||low.length);
-  if(enter){if(!calm())document.querySelectorAll("#boards .bh,#boards .card,#fav div,#rec div,#wip .card").forEach((el,i)=>{el.classList.add("cin");el.style.setProperty("--d",Math.min(i*40,700)+"ms")});enter=false}
+  const vis=t=>(dept==="all"||dept===t.d)&&match(t,s),low=T.filter(t=>t.low&&vis(t)),off=T.filter(t=>t.off&&vis(t)),nu=$("#niu");nu.innerHTML="";low.forEach(t=>wp.appendChild(card(t)));off.forEach(t=>nu.appendChild(card(t)));
+  $("#wipSec").hidden=!authed||!(showMis||low.length);$("#niuSec").hidden=!authed||!off.length;
+  if(enter){if(!calm())document.querySelectorAll("#boards .bh,#boards .card,#fav div,#rec div,#wip .card,#niu .card").forEach((el,i)=>{el.classList.add("cin");el.style.setProperty("--d",Math.min(i*40,700)+"ms")});enter=false}
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===dept));
 }
 function buildChips(){$("#chips").innerHTML="";
@@ -798,7 +800,7 @@ addEventListener("keydown",e=>{const k=(e.key||"").toLowerCase();if(k==="f12"||(
 addEventListener("dragstart",e=>e.preventDefault());
 async function resume(){
   let t=null;try{t=localStorage.getItem("_s")}catch(e){}
-  if(t){TOK=t;if(await boot())return;if(NETERR){showLogin("Connection problem. Retrying…");setTimeout(resume,5000);return}}
+  if(t){TOK=t;window.BOOTING=true;let ok=false;try{ok=await boot()}finally{window.BOOTING=false}if(ok)return;if(NETERR){showLogin("Connection problem. Retrying…");setTimeout(resume,5000);return}}
   showLogin("");
 }
 
@@ -812,7 +814,7 @@ async function resume(){
   const set=v=>{pct=v;bar.style.width=v+"%";pt.textContent=Math.round(v)+"%";tx.textContent=msgs[Math.min(msgs.length-1,Math.floor(v/22))]};
   function hideSplash(){sp.classList.add("out");document.body.classList.remove("loading");setTimeout(()=>{if(sp.classList.contains("out"))sp.style.display="none"},650)}
   function resolveCards(){
-    const items=[...document.querySelectorAll("#boards .card,#wip .card")].map(c=>{const r=c.getBoundingClientRect();return{c,k:Math.round(r.top/70),l:r.left}}).sort((a,b)=>a.k-b.k||a.l-b.l);
+    const items=[...document.querySelectorAll("#boards .card,#wip .card,#niu .card")].map(c=>{const r=c.getBoundingClientRect();return{c,k:Math.round(r.top/70),l:r.left}}).sort((a,b)=>a.k-b.k||a.l-b.l);
     document.querySelectorAll("#boards .bh").forEach((h,i)=>{h.classList.add("cin");h.style.setProperty("--d",i*90+"ms")});
     document.querySelectorAll("#fav div,#rec div").forEach((a,i)=>{a.classList.add("cin");a.style.setProperty("--d",Math.min(i*40,400)+"ms")});
     items.forEach(({c},i)=>{
@@ -838,8 +840,8 @@ async function resume(){
     if(done)return;
     const el=performance.now()-t0,k=Math.min(el/MIN,1),target=(k+Math.sin(k*Math.PI*ph)*.06*(1-k))*(loaded?100:88);
     if(target>pct)set(Math.min(target,100));
-    if(loaded&&el>=MIN&&pct>=99.5)return finish();
-    if(el>9000)return finish();
+    if(loaded&&el>=MIN&&pct>=99.5&&!window.BOOTING)return finish();
+    if(el>20000)return finish();
     requestAnimationFrame(tick);
   })();
 
